@@ -5,6 +5,8 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.fasterxml.jackson.annotation.JsonTypeInfo.Id;
+
 import br.com.etecfer.etecfer.entity.Aluno;
 import br.com.etecfer.etecfer.repository.AlunoRepository;
 
@@ -23,6 +25,16 @@ public class AlunoService {
     // Método para listar todos os alunos
     public List<Aluno> findAll(){
         return alunoRepository.findAll();
+    }
+
+    // Método para excluir um aluno pelo ID
+    public void deleteById(Integer id){
+        alunoRepository.deleteById(id);
+    }
+
+    //Método para buscar o aluno pelo Id
+    public Aluno findById(Integer id){
+        return alunoRepository.findById(id).orElse(null);
     }
     
 }
