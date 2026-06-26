@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Cursos</title>
+</head>
+<body>
+    <h1 style="text-align: center;">Lista de cursos</h1>
+    <h3 style="text-align: center;">
+        <a href="/curso/criar">Novo Curso</a>
+    </h3>
+    <table border="1" align="center">
+        <tr>
+            <th>Nome</th>
+            <th>Período</th>
+            <th>Carga Horaria</th>
+    
+            <th colspan="2">Ações</th>
+        </tr>
+        <tr th:each="curso : ${curso}">
+            <td th:text="${curso.nomeCurso}">*</td>
+            <td th:text="${curso.periodoCurso}">*</td>
+            <td th:text="${curso.chCurso}">*</td>
+            
+            <td>
+                <a th:href="@{/curso/editar/{id}(id=${curso.idCurso})}">Editar</a>
+                <a th:href="@{/curso/excluir/{id}(id=${curso.idCurso})}">Excluir</a>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>
