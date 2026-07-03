@@ -1,0 +1,69 @@
+package br.com.etecfer.etecfer.controller;
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.RequestMapping;
+import br.com.etecfer.etecfer.entity.Professor;
+import br.com.etecfer.etecfer.service.ProfessorService;
+
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+
+
+
+
+@Controller
+@RequestMapping("/professor")
+public class ProfessorController {
+    
+    @Autowired
+    private ProfessorService professorService;
+
+    @PostMapping("/salvar")
+    public String salvar (@ModelAttribute Professor professor){
+        professorService.save(professor);
+
+        return"redirect:/professor/listar";
+    }
+        @GetMapping("/listarProfessor")
+        public String listar(Model model) {
+            List<Professor> professor = professorService.findAll();
+            model.addAttribute("professor", professor);
+            return "professor/ListarProfessor";
+        }
+    
+        //Método para criar um formulário com um novo objeto professor
+        @GetMapping("/criar")
+        public String criarForm(Model model) {
+            model.addAttribute("professor", new Professor());
+            return "professor/formularioProfessor";
+    
+        }
+    
+        //metodo para excluir professor
+        @GetMapping("/excluir/{id}")
+        public String excluir(@PathVariable("id") Integer id) {
+            professorService.deletedById(id);
+            return "redirect:/professor/listar";
+        }
+        
+        
+        // Método para abrir o formulario de edição de aluno
+        @GetMapping("/editar/{id}")
+        public String editarForm(@PathVariable("id") Integer id, Model model){
+            Professor professor = professorService.findById(id);
+            model.addAttribute("professor", professor);
+            return "professor/formulariProfessor";
+        }
+
+    
+    
+}
+    
+
