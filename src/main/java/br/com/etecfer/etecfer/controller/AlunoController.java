@@ -21,7 +21,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 
 @Controller
-@RequestMapping("/alunos")
+@RequestMapping("/aluno")
 public class AlunoController {
 
     // Injeção de dependências da service para a classe aluno
@@ -33,15 +33,15 @@ public class AlunoController {
     public String salvar (@ModelAttribute Aluno aluno) {
         alunoService.save(aluno);
         
-        return "redirect:/alunos/listar";
+        return "aluno/listarAluno";
     }
 
     //Método para listar todos os alunos
-    @GetMapping("/listar")
+    @GetMapping("/listarAluno")
     public String listar(Model model) {
         List<Aluno> alunos = alunoService.findAll();
         model.addAttribute("alunos", alunos);
-        return "aluno/ListarAlunos";
+        return "aluno/listarAluno";
     }
 
     //Método para criar um formulário com um novo objeto aluno
@@ -56,7 +56,7 @@ public class AlunoController {
     @GetMapping("/excluir/{id}")
     public String excluir(@PathVariable("id") Integer id) {
         alunoService.deleteById(id);
-        return "redirect:/alunos/listar";
+        return "redirect:/aluno/listarAluno";
     }
     
     // Método para abrir o formulario de edição de aluno

@@ -29,13 +29,13 @@ public class ProfessorController {
     public String salvar (@ModelAttribute Professor professor){
         professorService.save(professor);
 
-        return"redirect:/professor/listar";
+        return"redirect:/professor/listarProfessor";
     }
         @GetMapping("/listarProfessor")
         public String listar(Model model) {
             List<Professor> professor = professorService.findAll();
             model.addAttribute("professor", professor);
-            return "professor/ListarProfessor";
+            return "professor/listarProfessor";
         }
     
         //Método para criar um formulário com um novo objeto professor
@@ -50,7 +50,7 @@ public class ProfessorController {
         @GetMapping("/excluir/{id}")
         public String excluir(@PathVariable("id") Integer id) {
             professorService.deletedById(id);
-            return "redirect:/professor/listar";
+            return "redirect:/professor/listarProfessor";
         }
         
         
@@ -59,7 +59,7 @@ public class ProfessorController {
         public String editarForm(@PathVariable("id") Integer id, Model model){
             Professor professor = professorService.findById(id);
             model.addAttribute("professor", professor);
-            return "professor/formulariProfessor";
+            return "professor/formularioProfessor";
         }
 
     
