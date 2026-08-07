@@ -33,7 +33,7 @@ public class AlunoController {
     public String salvar (@ModelAttribute Aluno aluno) {
         alunoService.save(aluno);
         
-        return "aluno/listarAluno";
+        return "redirect:/aluno/listarAluno";
     }
 
     //Método para listar todos os alunos
