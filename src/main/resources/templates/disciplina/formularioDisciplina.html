@@ -23,6 +23,27 @@
 
         <label>Carga Horaria:</label>
         <input type="text" th:field="*{chDisciplina}">
+        <br>
+        <label for="idCurso">Curso:</label>
+        <select th:field="*{curso}">
+            <option value="" disabled selected>Selecione um curso</option>
+            <option th:each="curso : ${cursos}"
+                    th:text="${curso.nomeCurso}"
+                    th:value="${curso.idCurso}"></option>
+
+                    <br>
+        </select>
+            <br><br>
+        <label for="idProfessor">Professor:</label>
+        <select th:field="*{Professor}">
+            <option value="" disabled selected>Selecione um professor</option>
+            <option th:each="professor : ${professores}"
+                    th:text="${professor.nomeProfessor}"
+                    th:value="${professor.idProfessor}"></option>
+
+                    <br><br>
+        </select>
+        <br><br>
     
         <br>
         <input type="submit" value="salvar">

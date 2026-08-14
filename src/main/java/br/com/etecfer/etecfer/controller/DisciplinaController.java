@@ -7,8 +7,12 @@ import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.RequestMapping;
 
+import br.com.etecfer.etecfer.entity.Curso;
 import br.com.etecfer.etecfer.entity.Disciplina;
+import br.com.etecfer.etecfer.entity.Professor;
+import br.com.etecfer.etecfer.service.CursoService;
 import br.com.etecfer.etecfer.service.DisciplinaService;
+import br.com.etecfer.etecfer.service.ProfessorService;
 
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -27,6 +31,12 @@ public class DisciplinaController {
     // Injeção de dependências da service para a classe disciplina
     @Autowired
     private DisciplinaService disciplinaService;
+
+    @Autowired
+    private CursoService cursoService;
+
+    @Autowired
+    private ProfessorService professorService;
 
     // Método para salvar disciplina
     @PostMapping("/salvar")
@@ -47,6 +57,10 @@ public class DisciplinaController {
     @GetMapping("/criar")
     public String criarForm(Model model) {
         model.addAttribute("disciplina", new Disciplina());
+        List<Curso> cursos = cursoService.findAll();
+        model.addAttribute("cursos", cursos);
+        List<Professor> professores = professorService.findAll();
+        model.addAttribute("professores", professores);
         return "disciplina/formularioDisciplina";
 
     }
@@ -63,6 +77,10 @@ public class DisciplinaController {
     public String editarForm(@PathVariable("id") Integer id, Model model){
         Disciplina disciplina = disciplinaService.findById(id);
         model.addAttribute("disciplina", disciplina);
+        List<Curso> cursos = cursoService.findAll();
+        model.addAttribute("cursos", cursos);
+        List<Professor> professores = professorService.findAll();
+        model.addAttribute("professores", professores);
         return "disciplina/formularioDisciplina";
     }
     
